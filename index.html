@@ -52,7 +52,16 @@ p{max-width:38em}
 .utility a:hover{color:#fff}
 .utility .apply{color:#fff;font-weight:700;margin-right:0}
 .utility .tag{color:#9fb4c8;margin-right:18px}
-header.site{background:#fff;border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:100}
+header.site{background:#fff;border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:100;transition:background-color .3s ease,border-color .3s ease,box-shadow .3s ease}
+/* 首頁：選單透明疊在滿版影片上，捲動離開影片後變回白底 */
+.home header.site:not(.solid){background:transparent;border-bottom-color:rgba(255,255,255,.22)}
+.home header.site:not(.solid) .brand b,.home header.site:not(.solid) nav.main>ul>li>a{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.home header.site:not(.solid) .brand small{color:#dbe6ef}
+.home header.site:not(.solid) nav.main a[aria-current="page"]{box-shadow:inset 0 -3px 0 #fff}
+.home header.site:not(.solid) nav.main>ul>li>a:hover,.home header.site:not(.solid) nav.main>ul>li:focus-within>a{color:#fff;box-shadow:inset 0 -3px 0 var(--celadon)}
+.home header.site:not(.solid) .menu-btn{color:#fff;border-color:rgba(255,255,255,.6)}
+.home header.site.solid{box-shadow:0 2px 14px rgba(15,48,87,.08)}
+main section[id]{scroll-margin-top:var(--head-h,79px)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;min-height:78px;gap:20px}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
 .brand b{display:block;font-family:var(--serif);font-size:1.3rem;color:var(--navy);line-height:1.25}
@@ -73,12 +82,18 @@ nav.main li:hover>.sub,nav.main li:focus-within>.sub{display:block}
 .hero>img,.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .hero>video{opacity:0;transition:opacity 1.2s ease}
 .hero>video.on{opacity:1}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,30,50,.6) 0%,rgba(15,30,50,0) 55%),linear-gradient(90deg,rgba(15,30,50,.8) 0%,rgba(15,30,50,.42) 60%,rgba(15,30,50,.22) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,32,.55) 0%,rgba(10,20,32,0) 24%),linear-gradient(0deg,rgba(15,30,50,.6) 0%,rgba(15,30,50,0) 55%),linear-gradient(90deg,rgba(15,30,50,.8) 0%,rgba(15,30,50,.42) 60%,rgba(15,30,50,.22) 100%)}
 .hero-foot{position:absolute;right:20px;bottom:18px;z-index:2;display:flex;align-items:center;gap:14px;font-size:.8rem;color:#d6e2ec}
 .hero-foot p{max-width:none}
 .vctrl{font:inherit;font-weight:700;color:#fff;background:rgba(10,20,32,.55);border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:6px 16px;cursor:pointer}
 .vctrl:hover{background:rgba(10,20,32,.8)}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:end;min-height:min(78vh,720px);padding:72px 0}
+.home .hero{margin-top:calc(-1 * var(--head-h,79px));min-height:calc(100vh - var(--util-h,38px));min-height:calc(100svh - var(--util-h,38px))}
+.home .hero .wrap{min-height:calc(100vh - var(--util-h,38px));min-height:calc(100svh - var(--util-h,38px));padding:calc(var(--head-h,79px) + 48px) 0 104px}
+.scroll-cue{position:absolute;left:50%;bottom:22px;z-index:2;width:46px;height:46px;margin-left:-23px;border:1px solid rgba(255,255,255,.6);border-radius:50%;display:grid;place-items:center;background:rgba(10,20,32,.35);animation:cue 2.4s ease-in-out infinite}
+.scroll-cue::before{content:"";width:10px;height:10px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-3px) rotate(45deg)}
+.scroll-cue:hover{background:rgba(10,20,32,.7)}
+@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 .hero h1{color:#fff;font-weight:900;font-size:clamp(3rem,6.4vw,5.2rem);align-self:start}
 /* 直書：每字一行，右欄先讀（不依賴字型的直排資訊，各瀏覽器一致） */
 h1.vt{display:flex;flex-direction:row-reverse;gap:.35em}
@@ -88,7 +103,7 @@ h1.vt span:last-child{padding-top:1.2em}
 .hero .en{font-family:var(--serif);font-size:1.15rem;font-style:italic;color:#d6e2ec;margin-bottom:14px}
 .hero p.desc{font-size:1.1rem;color:#eef3f7}
 .hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.hero h1,.hero .intro{animation:rise .9s ease-out both}
+.hero .intro{animation:rise .9s ease-out both}
 .hero .intro{animation-delay:.25s}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
@@ -189,6 +204,89 @@ details.ailog li{margin-bottom:16px}
 details.ailog .p{background:rgba(255,255,255,.06);padding:12px 14px;white-space:pre-wrap;color:#e9eef3;font-size:.88rem}
 details.ailog .n{color:#a9b7c4;font-size:.86rem;margin-top:6px;max-width:none}
 
+
+/* ===== 動態與互動：統一的緩動曲線與時間（系統設定「減少動態效果」時全部關閉） ===== */
+:root{--ease:cubic-bezier(.22,.61,.36,1);--ease-expo:cubic-bezier(.16,1,.3,1);--celadon-lt:#a8dccb}
+/* 閱讀進度條 */
+.progress{position:fixed;left:0;top:0;width:100%;height:3px;z-index:300;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--celadon),var(--pacific));pointer-events:none}
+/* 捲動進場：文字往上浮現，依序出現 */
+.motion [data-reveal]{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease) var(--d,0ms),transform 1.1s var(--ease-expo) var(--d,0ms)}
+.motion [data-reveal].in{opacity:1;transform:none}
+/* 圖片：遮罩由下往上展開，畫面慢慢縮回原尺寸；滑鼠移上去時緩慢放大 */
+.zoom{display:block;overflow:hidden}
+.zoom img{transition:transform 1.2s var(--ease-expo)}
+.motion .zoom[data-reveal]{opacity:1;transform:none;clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--ease-expo) var(--d,0ms)}
+.motion .zoom[data-reveal].in{clip-path:inset(0 0 0 0)}
+.motion .zoom[data-reveal] img{transform:scale(1.15)}
+.motion .zoom[data-reveal].in img{transform:none}
+.zoom:hover img,article:hover .zoom img,figure:hover .zoom img,.motion .zoom.in:hover img,.motion article:hover .zoom.in img,.motion figure:hover .zoom.in img{transform:scale(1.05)}
+/* 章節標題：進場後畫出一條短線 */
+.motion section.block h2[data-reveal]::after{content:"";display:block;width:56px;height:3px;margin-top:.5em;background:var(--celadon);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease-expo) calc(var(--d,0ms) + .3s)}
+.motion section.block h2[data-reveal].in::after{transform:scaleX(1)}
+/* 大標題：逐字出現，滑鼠移到字上會變色 */
+.ch{display:inline-block;font-style:normal;transition:color .35s var(--ease),transform .35s var(--ease)}
+.ch:hover{color:var(--celadon-lt);transform:translateY(-.08em)}
+.motion .ch{animation:charIn 1s var(--ease-expo) backwards;animation-delay:calc(var(--i,0) * 90ms + 120ms)}
+@keyframes charIn{from{opacity:0;transform:translateY(.55em);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+/* 選單：底線與下拉選單滑入 */
+nav.main>ul>li>a{transition:color .3s var(--ease),box-shadow .3s var(--ease)}
+nav.main li:hover>.sub,nav.main li:focus-within>.sub{animation:subIn .28s var(--ease)}
+@keyframes subIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sub a{transition:background-color .25s var(--ease),color .25s var(--ease),padding-left .25s var(--ease)}
+.sub a:hover{padding-left:26px}
+/* 「更多」連結：箭頭往右滑、文字變色 */
+.more{display:inline-flex;align-items:center;gap:.35em;transition:color .3s var(--ease),border-color .3s var(--ease)}
+.more::after{content:"→";font-weight:400;transition:transform .35s var(--ease-expo)}
+.more:hover{color:var(--pacific)}
+.more:hover::after{transform:translateX(5px)}
+/* 按鈕：顏色從左邊滑入填滿 */
+.btn{position:relative;isolation:isolate;overflow:hidden;transition:color .35s var(--ease),border-color .35s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease-expo)}
+.btn:hover::before,.btn:focus-visible::before{transform:scaleX(1);transform-origin:left}
+footer a{transition:color .25s var(--ease)}
+/* 回到頁首 */
+.totop{position:fixed;right:20px;bottom:20px;z-index:150;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(15,48,87,.25);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility 0s linear .35s,background-color .3s var(--ease)}
+.totop.show{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.totop:hover{background:var(--pacific)}
+.totop::before{content:"";width:10px;height:10px;border-left:2px solid #fff;border-top:2px solid #fff;transform:translateY(3px) rotate(45deg)}
+/* 首頁專屬的互動 */
+.btn.fill::before{background:var(--navy)}
+.btn.fill:hover{background:#fff;color:#fff;border-color:var(--navy)}
+.btn.line::before{background:#fff}
+.btn.line:hover{background:transparent;color:var(--navy)}
+.banner .btn.fill::before{background:var(--celadon)}
+.banner .btn.fill:hover{border-color:var(--celadon)}
+mark.hl{color:inherit;background:linear-gradient(rgba(91,154,136,.6),rgba(91,154,136,.6)) no-repeat 0 92%/100% 34%;transition:background-size .9s var(--ease-expo)}
+.motion mark.hl{background-size:0% 34%}
+.motion mark.hl.on{background-size:100% 34%}
+mark.hl:hover,.motion mark.hl.on:hover{background-size:100% 100%}
+.pillars h2{transition:color .3s var(--ease)}
+.pillars h2::after{content:"";display:block;width:40px;height:2px;margin-top:6px;background:var(--celadon);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease-expo)}
+.pillars li:hover h2,.pillars li:focus-within h2{color:var(--pacific)}
+.pillars li:hover h2::after,.pillars li:focus-within h2::after{transform:scaleX(1)}
+ol.comp li{transition:background-color .3s var(--ease),padding-left .35s var(--ease-expo)}
+ol.comp li::before{transition:color .3s var(--ease)}
+ol.comp li:hover{background:var(--mist);padding-left:12px}
+ol.comp li:hover::before{color:var(--navy)}
+.method h3,.clinic h3,.lead h3 a,.list h3 a{transition:color .3s var(--ease)}
+.method div:hover h3,.clinic article:hover h3,.lead:hover h3 a,.list li:hover h3 a{color:var(--pacific)}
+.facts dt{font-variant-numeric:tabular-nums;transition:color .3s var(--ease)}
+.facts dl>div{transition:border-color .4s var(--ease)}
+.facts dl>div:hover{border-top-color:var(--celadon)}
+.facts dl>div:hover dt{color:var(--pacific)}
+.hospitals li{transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.hospitals li:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.list li{position:relative;transition:background-color .3s var(--ease),padding-left .35s var(--ease-expo)}
+.list li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--celadon);transform:scaleY(0);transform-origin:top;transition:transform .35s var(--ease-expo)}
+.list li:hover{background:var(--mist);padding-left:16px}
+.list li:hover::before{transform:scaleY(1)}
+.works-cta a.tile span{transition:padding-bottom .45s var(--ease-expo)}
+.works-cta a.tile:hover span{padding-bottom:28px}
+/* 同時有進場與滑鼠效果的元素：合併兩組轉場 */
+.motion ol.comp li[data-reveal],.motion .list li[data-reveal]{transition:opacity .9s var(--ease) var(--d,0ms),transform 1.1s var(--ease-expo) var(--d,0ms),background-color .3s var(--ease),padding-left .35s var(--ease-expo)}
+.motion .hospitals li[data-reveal]{transition:opacity .9s var(--ease) var(--d,0ms),transform 1.1s var(--ease-expo) var(--d,0ms),background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.motion .facts dl>div[data-reveal]{transition:opacity .9s var(--ease) var(--d,0ms),transform 1.1s var(--ease-expo) var(--d,0ms),border-color .4s var(--ease)}
+
 /* ===== 響應式 ===== */
 @media (max-width:1000px){
   .menu-btn{display:block}
@@ -214,6 +312,7 @@ details.ailog .n{color:#a9b7c4;font-size:.86rem;margin-top:6px;max-width:none}
   h1.vt span{width:auto;text-align:left;line-height:1.3;padding-top:0!important}
   .hero .wrap{padding-bottom:76px}
   .hero-foot{left:20px;justify-content:space-between}
+  .scroll-cue{display:none}
   .pillars ul{grid-template-columns:1fr}
   .pillars li{border-left:0;padding-left:0}
   .facts div{grid-template-columns:1fr;gap:4px}
@@ -224,8 +323,9 @@ details.ailog .n{color:#a9b7c4;font-size:.86rem;margin-top:6px;max-width:none}
   footer .cols{grid-template-columns:1fr}
 }
 </style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">跳到主要內容</a>
 
 <div class="utility">
@@ -286,7 +386,7 @@ details.ailog .n{color:#a9b7c4;font-size:.86rem;margin-top:6px;max-width:none}
       <h1 class="vt" aria-label="尊重生命 以人為本"><span>尊重生命</span><span>以人為本</span></h1>
       <div class="intro">
         <p class="en">Tzu Chi University School of Medicine, Hualien, since 1994</p>
-        <p class="desc">東臺灣唯一的醫學系。我們以無語良師的人文教育、標準化病人的臨床訓練，以及遍布全臺的慈濟醫院實習網絡，培育術德兼修、視病如親的良醫。</p>
+        <p class="desc">東臺灣唯一的醫學系。我們以<mark class="hl">無語良師</mark>的人文教育、<mark class="hl">標準化病人</mark>的臨床訓練，以及遍布全臺的<mark class="hl">慈濟醫院實習網絡</mark>，培育術德兼修、視病如親的良醫。</p>
         <div class="actions">
           <a class="btn fill" href="#about">認識本系</a>
           <a class="btn line" href="#lab">走進解剖模型教室</a>
@@ -297,9 +397,10 @@ details.ailog .n{color:#a9b7c4;font-size:.86rem;margin-top:6px;max-width:none}
       <p>影像：慈濟大學校園中庭｜攝影 木漢德</p>
       <button class="vctrl" type="button" hidden>暫停影片</button>
     </div>
+    <a class="scroll-cue" href="#highlights" aria-label="向下捲動，查看更多內容"></a>
   </section>
 
-  <section class="pillars" aria-label="本系四大面向">
+  <section class="pillars" id="highlights" aria-label="本系四大面向">
     <div class="wrap">
       <ul>
         <li><h2>教育</h2><p>以成果導向設計課程，對準畢業生的六大核心能力。</p><a class="more" href="#education">教育目標</a></li>
@@ -547,6 +648,14 @@ is it okay now?（附上 GitHub Pages 設定截圖）</div>
           <div class="p">The professor have some requirements for the website, so help me to follow the requirements on the picture and add these files accordantly and I am thinking to use the video for the home page in the website. and also put the correct logo to the website (tzu Chi University one) because the one that is there is wrong.（附上 CH04-4 作業說明照片、11 張自行拍攝的照片與 1 段影片）</div>
           <div class="n">筆記：CH04-4 要求自己拍至少 3 張照片（空間／環境、作品／靜物、情境／團體）放進系網頁。我在解剖模型教室和校園中庭拍了 11 張照片和一段影片，AI 依評分標準挑出 6 張：空間照（解剖模型教室全景）放在首頁，作品／靜物照（股骨與心臟模型）放在學生作品頁，情境照（同學手持骨骼模型討論）放在首頁，另外 3 張用在首頁主視覺、作品導引和學生作品頁橫幅。修圖只做自然的調整：把傾斜的垂直線拉正、裁掉天花板與柱子等雜物、微調對比與色彩，沒有用 AI 生成或改變畫面內容。照片寬度都壓縮在 1200–1920 px，統一放進 graph 資料夾，並用含 alt、width、height 的 img 語法插入。影片取前 5 秒最平穩的畫面，做成 14 秒、無聲、可無縫循環的首頁背景影片（約 4 MB），並加上「暫停影片」按鈕；原本的「系所介紹影片」預留區就移除了。照片下方與頁尾都標註攝影者。原本的系徽圖案是 AI 自己畫的，不是正式校徽，所以先移除，等我提供慈濟大學官方校徽檔再放上。</div>
         </li>
+        <li>
+          <div class="p">Please i want this picture to fullfil the while i am opening the homepage（附上我的首頁截圖，以及 Arnold Sports Festival 網站首頁的截圖）</div>
+          <div class="n">筆記：我希望首頁一打開，影片就像 Arnold Sports Festival 的網站一樣佔滿整個畫面。AI 把首頁主視覺改成滿版（高度等於螢幕），選單改成透明、白色文字，直接疊在影片上；往下捲動離開影片時，選單會自動變回白底，手機選單打開時也一樣。另外在影片底部加了「向下捲動」的箭頭，提醒訪客下面還有內容。</div>
+        </li>
+        <li>
+          <div class="p">add some professional animations to the website, also and more interaction to the words change color or even put more movements to the website</div>
+          <div class="n">筆記：AI 在兩個頁面加入一套統一的動態效果，全部使用同一組緩動曲線，讓動作看起來一致、專業：捲動時文字依序往上浮現，照片由下往上展開；章節標題下方會畫出一條短線；主標題逐字出現，滑鼠移到字上會變色；首頁介紹裡的重點詞會依序畫上螢光底線。四大面向、六大核心能力、最新消息、合作醫院等項目在滑鼠移過時會變色或滑動，按鈕的顏色會從左邊滑入，「數字裡的醫學系」的數字會從 0 跳到實際數值，首頁影片在捲動時有視差效果。頁面最上方有閱讀進度條，右下角有「回到頁首」按鈕。系統設定「減少動態效果」的訪客，則會直接看到靜態的完整內容。</div>
+        </li>
       </ol>
     </details>
 
@@ -561,8 +670,15 @@ is it okay now?（附上 GitHub Pages 設定截圖）</div>
 
 <script>
   const btn=document.querySelector('.menu-btn'), nav=document.getElementById('nav');
-  btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'關閉':'選單'});
-  nav.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='選單'}));
+  const hdr=document.querySelector('header.site'), util=document.querySelector('.utility'), hero=document.querySelector('.hero');
+  // 滿版首頁：量出上方兩條列的高度，選單離開影片範圍（或打開手機選單）時改成白底
+  const sizeBars=()=>{const r=document.documentElement.style;r.setProperty('--util-h',util.offsetHeight+'px');r.setProperty('--head-h',hdr.offsetHeight+'px');};
+  const paintHeader=()=>hdr.classList.toggle('solid',nav.classList.contains('open')||hero.getBoundingClientRect().bottom<=hdr.offsetHeight+1);
+  sizeBars(); paintHeader();
+  window.addEventListener('scroll',paintHeader,{passive:true});
+  window.addEventListener('resize',()=>{sizeBars();paintHeader();});
+  btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'關閉':'選單';paintHeader();});
+  nav.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.textContent='選單';paintHeader();}));
 
   // 首頁背景影片：無聲循環播放；系統設定「減少動態效果」時只顯示照片
   const hv=document.querySelector('.hero video'), vb=document.querySelector('.vctrl');
@@ -575,6 +691,52 @@ is it okay now?（附上 GitHub Pages 設定截圖）</div>
       else{hv.pause();vb.textContent='播放影片';}
     });
   }
+
+  // ===== 動態與互動 =====
+  const motion=document.documentElement.classList.contains('motion');
+  // 大標題拆成單字：逐字出現，滑鼠移到字上會變色
+  document.querySelectorAll('h1.vt>span').forEach((s,si)=>{const t=[...s.textContent];s.textContent='';t.forEach((c,ci)=>{const i=document.createElement('i');i.className='ch';i.textContent=c;i.style.setProperty('--i',si*4+ci);s.appendChild(i);});});
+  // 圖片外加遮罩框（滑鼠移上去緩慢放大）；reveal=true 的圖片進場時由下往上展開
+  const zoomWrap=(img,reveal)=>{const w=document.createElement('span');w.className='zoom';w.style.marginBottom=getComputedStyle(img).marginBottom;img.style.marginBottom='0';img.parentNode.insertBefore(w,img);w.appendChild(img);if(reveal)w.dataset.reveal='img';};
+  // 標記要捲動進場的元素；同一組的元素依序延遲出現
+  const reveal=(sel,step)=>document.querySelectorAll(sel).forEach((el,k)=>{el.dataset.reveal='';if(step)el.style.setProperty('--d',Math.min(k,6)*step+'ms');});
+  // 圖片遮罩一開始是完全收起的，所以改為觀察它的外框（figure / article）
+  const startReveal=()=>{if(!motion)return;const map=new Map();const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){(map.get(e.target)||[]).forEach(el=>el.classList.add('in'));io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});document.querySelectorAll('[data-reveal]').forEach(el=>{const t=el.classList.contains('zoom')?el.parentElement:el;if(!map.has(t)){map.set(t,[]);io.observe(t);}map.get(t).push(el);});};
+  // 閱讀進度條與「回到頁首」
+  const bar=document.createElement('div');bar.className='progress';document.body.appendChild(bar);
+  const up=document.createElement('button');up.className='totop';up.type='button';up.setAttribute('aria-label','回到頁首');document.body.appendChild(up);
+  up.addEventListener('click',()=>window.scrollTo({top:0,behavior:motion?'smooth':'auto'}));
+  const onFrame=[];let ticking=false;
+  const frame=()=>{ticking=false;const y=window.scrollY,max=document.documentElement.scrollHeight-window.innerHeight;bar.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';up.classList.toggle('show',y>window.innerHeight*.9);onFrame.forEach(f=>f(y));};
+  window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame);}},{passive:true});
+
+  ['.feature figure img','.lab figure img','.news .lead>img'].forEach(s=>document.querySelectorAll(s).forEach(img=>zoomWrap(img,true)));
+  document.querySelectorAll('.clinic article>img').forEach(img=>zoomWrap(img,false));
+  reveal('.pillars li',120); reveal('section.block h2');
+  reveal('.edu .lede,.edu blockquote,.edu .wrap>div:first-child>p:not(.lede)',120); reveal('ol.comp li',80); reveal('.method>div',110);
+  reveal('.lab .head .lede'); reveal('.lab figcaption'); reveal('.lab .row>div');
+  reveal('.feature .kicker,.feature .wrap>div>p,.feature .wrap>div>.more',100);
+  reveal('.facts .head .more'); reveal('.facts dl>div',90);
+  reveal('.clinic .lede'); reveal('.clinic .grid>article',140); reveal('.hospitals li',60);
+  reveal('.banner .wrap>*',150); reveal('.news .lead'); reveal('.list li',90);
+  reveal('.works-cta .text'); reveal('.works-cta .tile',150); reveal('footer .cols>div',100);
+  startReveal();
+  // 首頁介紹文字的重點詞依序畫上螢光底線
+  if(motion) document.querySelectorAll('mark.hl').forEach((m,k)=>setTimeout(()=>m.classList.add('on'),1400+k*450));
+  // 數字從 0 開始跳動到實際數值（年份與區間不跳動）
+  document.querySelectorAll('.facts dt').forEach(dt=>{
+    const txt=dt.textContent.trim(),m=txt.match(/\d[\d,]*/);
+    if(!motion||!m||/^\d{4}$/.test(txt)||txt.includes('–'))return;
+    const end=parseInt(m[0].replace(/,/g,''),10),show=v=>{dt.textContent=txt.replace(m[0],v.toLocaleString('en-US'));};
+    show(0);
+    const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();const t0=performance.now();
+      const step=t=>{const p=Math.min(1,(t-t0)/1600);show(p<1?Math.round(end*(1-Math.pow(2,-10*p))):end);if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);},{threshold:.6});
+    io.observe(dt);
+  });
+  // 首頁影片的視差：文字往上淡出、影片慢慢放大
+  const heroWrap=document.querySelector('.hero .wrap'),heroMedia=document.querySelectorAll('.hero>img,.hero>video'),cue=document.querySelector('.scroll-cue');
+  if(motion) onFrame.push(y=>{const h=hero.offsetHeight;if(y>h)return;const p=y/h;heroWrap.style.transform='translate3d(0,'+(y*.28).toFixed(1)+'px,0)';heroWrap.style.opacity=Math.max(0,1-p*1.3).toFixed(3);heroMedia.forEach(el=>el.style.transform='scale('+(1+p*.08).toFixed(4)+')');if(cue)cue.style.opacity=Math.max(0,1-y/160).toFixed(3);});
+  frame();
 </script>
 </body>
 </html>
