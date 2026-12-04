@@ -15,6 +15,7 @@
   --navy:#0f3057;     /* 慈濟藍：品牌主色 */
   --pacific:#1d6fa3;  /* 太平洋藍：連結、互動 */
   --celadon:#5b9a88;  /* 中央山脈青：強調線 */
+  --celadon-ink:#467769;  /* 小字用的深青綠：白底 5.11:1、淺灰底 4.54:1，符合 WCAG AA */
   --mist:#eef2f5;     /* 區塊底色 */
   --rule:#d5dde4;     /* 分隔線 */
   --muted:#53606d;
@@ -82,7 +83,7 @@ nav.main li:hover>.sub,nav.main li:focus-within>.sub{display:block}
 .hero>img,.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .hero>video{opacity:0;transition:opacity 1.2s ease}
 .hero>video.on{opacity:1}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,32,.55) 0%,rgba(10,20,32,0) 24%),linear-gradient(0deg,rgba(15,30,50,.6) 0%,rgba(15,30,50,0) 55%),linear-gradient(90deg,rgba(15,30,50,.8) 0%,rgba(15,30,50,.42) 60%,rgba(15,30,50,.22) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,32,.55) 0%,rgba(10,20,32,0) 24%),linear-gradient(0deg,rgba(15,30,50,.8) 0%,rgba(15,30,50,.62) 40%,rgba(15,30,50,0) 78%),linear-gradient(90deg,rgba(15,30,50,.82) 0%,rgba(15,30,50,.55) 60%,rgba(15,30,50,.3) 100%)}
 .hero-foot{position:absolute;right:20px;bottom:18px;z-index:2;display:flex;align-items:center;gap:14px;font-size:.8rem;color:#d6e2ec}
 .hero-foot p{max-width:none}
 .vctrl{font:inherit;font-weight:700;color:#fff;background:rgba(10,20,32,.55);border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:6px 16px;cursor:pointer}
@@ -121,7 +122,7 @@ section.block{padding:96px 0}
 /* ===== 專題故事（雜誌式 feature） ===== */
 .feature .wrap{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:center}
 .feature img{width:100%;aspect-ratio:3/2;object-fit:cover}
-.kicker{font-size:.95rem;color:var(--celadon);font-weight:700;margin-bottom:8px}
+.kicker{font-size:.95rem;color:var(--celadon-ink);font-weight:700;margin-bottom:8px}
 .feature p{margin-bottom:1rem}
 
 /* ===== 數字裡的醫學系 ===== */
@@ -137,7 +138,7 @@ section.block{padding:96px 0}
 .edu blockquote{font-family:var(--serif);font-size:1.35rem;line-height:1.7;color:var(--navy);border-left:4px solid var(--celadon);padding-left:22px;margin:24px 0}
 ol.comp{list-style:none;counter-reset:n;border-top:2px solid var(--navy)}
 ol.comp li{counter-increment:n;display:grid;grid-template-columns:3rem 1fr;padding:16px 0;border-bottom:1px solid var(--rule)}
-ol.comp li::before{content:counter(n);font-family:var(--serif);font-weight:700;color:var(--celadon);font-size:1.2rem}
+ol.comp li::before{content:counter(n);font-family:var(--serif);font-weight:700;color:var(--celadon-ink);font-size:1.2rem}
 .method{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:36px;border-top:1px solid var(--rule)}
 .method div{padding:20px 20px 20px 0}
 .method h3{font-size:1.05rem}
@@ -166,7 +167,7 @@ figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:10px}
 .lead a,.list a{color:var(--navy);text-decoration:none}
 .lead a:hover,.list a:hover{text-decoration:underline}
 .meta{font-size:.85rem;color:var(--muted);margin-bottom:6px}
-.meta .cat{color:var(--celadon);font-weight:700;margin-right:10px}
+.meta .cat{color:var(--celadon-ink);font-weight:700;margin-right:10px}
 .list{list-style:none;border-top:2px solid var(--navy)}
 .list li{padding:18px 0;border-bottom:1px solid var(--rule)}
 .list h3{font-size:1.08rem;margin:0}
@@ -185,7 +186,7 @@ figure.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:10px}
 .works-cta a.tile{position:relative;display:block;color:#fff;text-decoration:none;overflow:hidden}
 .works-cta a.tile img{aspect-ratio:4/5;object-fit:cover;width:100%;transition:transform .5s}
 .works-cta a.tile:hover img{transform:scale(1.04)}
-.works-cta a.tile span{position:absolute;left:0;right:0;bottom:0;padding:18px;background:linear-gradient(transparent,rgba(10,20,32,.85));font-family:var(--serif);font-size:1.15rem}
+.works-cta a.tile span{position:absolute;left:0;right:0;bottom:0;padding:56px 18px 18px;background:linear-gradient(rgba(10,20,32,0) 0%,rgba(10,20,32,.74) 45%,rgba(10,20,32,.9) 100%);font-family:var(--serif);font-size:1.15rem}
 
 /* ===== 頁尾 ===== */
 footer{background:var(--ink);color:#c3ced8;font-size:.93rem;padding:64px 0 28px}
@@ -256,7 +257,7 @@ footer a{transition:color .25s var(--ease)}
 .btn.line:hover{background:transparent;color:var(--navy)}
 .banner .btn.fill::before{background:var(--celadon)}
 .banner .btn.fill:hover{border-color:var(--celadon)}
-mark.hl{color:inherit;background:linear-gradient(rgba(91,154,136,.6),rgba(91,154,136,.6)) no-repeat 0 92%/100% 34%;transition:background-size .9s var(--ease-expo)}
+mark.hl{color:inherit;background:linear-gradient(rgba(70,119,105,.75),rgba(70,119,105,.75)) no-repeat 0 92%/100% 34%;transition:background-size .9s var(--ease-expo)}
 .motion mark.hl{background-size:0% 34%}
 .motion mark.hl.on{background-size:100% 34%}
 mark.hl:hover,.motion mark.hl.on:hover{background-size:100% 100%}
@@ -309,7 +310,8 @@ ol.comp li:hover::before{color:var(--navy)}
   .hero .wrap{grid-template-columns:1fr;gap:28px;min-height:auto;padding:56px 0}
   .hero h1{font-size:2.5rem}
   h1.vt{flex-direction:column;gap:0}
-  h1.vt span{width:auto;text-align:left;line-height:1.3;padding-top:0!important}
+  h1.vt span{width:auto;text-align:left;line-height:1.3}
+  h1.vt span:last-child{padding-top:0}
   .hero .wrap{padding-bottom:76px}
   .hero-foot{left:20px;justify-content:space-between}
   .scroll-cue{display:none}
@@ -322,7 +324,20 @@ ol.comp li:hover::before{color:var(--navy)}
   .works-cta .text{grid-column:1/-1}
   footer .cols{grid-template-columns:1fr}
 }
+
+/* CH06-3 無障礙修正：照片上的文字在平板與手機版加重暗色遮罩，確保對比至少 4.5:1 */
+@media (max-width:1000px){
+  .hero::after{background:linear-gradient(180deg,rgba(10,20,32,.62) 0%,rgba(15,30,50,.6) 30%,rgba(15,30,50,.8) 55%,rgba(15,30,50,.88) 100%)}
+}
+/* 破圖時的灰底佔位 */
+.img-fallback{background:#e5e9ed}
+.more-row{margin-top:28px}
+.more-row.sm{margin-top:18px}
 </style>
+<script>
+/* 破圖容錯：圖片載入失敗時換成灰底佔位圖，alt 文字仍保留給螢幕閱讀器 */
+function imgFallback(img){img.onerror=null;img.classList.add('img-fallback');img.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100"><rect width="160" height="100" fill="#e5e9ed"/><circle cx="68" cy="38" r="8" fill="#a3aeb8"/><path d="M48 74l20-24 12 14 10-11 22 21z" fill="#a3aeb8"/></svg>')}
+</script>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
 </head>
 <body class="home">
@@ -378,7 +393,7 @@ ol.comp li:hover::before{color:var(--navy)}
 <main id="main">
   <!-- Hero：自行拍攝的校園中庭照片（影片載入前與「減少動態效果」時顯示）＋無聲循環背景影片 -->
   <section class="hero" aria-label="首頁主視覺">
-    <img src="graph/campus_view.jpg" alt="慈濟大學校園中庭，綠地與白色拱廊建築，背後是花蓮的中央山脈" width="1920" height="1280" fetchpriority="high">
+    <img src="graph/campus_view.jpg" alt="慈濟大學校園中庭，綠地與白色拱廊建築，背後是花蓮的中央山脈" width="1920" height="1280" fetchpriority="high" onerror="imgFallback(this)">
     <video muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1">
       <source src="graph/campus_view.mp4" type="video/mp4">
     </video>
@@ -449,13 +464,13 @@ ol.comp li:hover::before{color:var(--navy)}
       </div>
       <!-- CH04-4 空間／環境照（自行拍攝）：展示系所特色空間 -->
       <figure class="photo wide">
-        <img src="graph/lab_view.jpg" alt="解剖模型教室全景：同學在實驗桌前觀察骨骼模型，右側鐵架陳列頭部與上肢肌肉模型，左側櫃中是器官模型" width="1920" height="960" loading="lazy">
+        <img src="graph/lab_view.jpg" alt="解剖模型教室全景：同學在實驗桌前觀察骨骼模型，右側鐵架陳列頭部與上肢肌肉模型，左側櫃中是器官模型" width="1920" height="960" loading="lazy" onerror="imgFallback(this)">
         <figcaption>解剖模型教室一景。攝影：Muhammad Abdula（木漢德）</figcaption>
       </figure>
       <div class="row">
         <!-- CH04-4 情境／團體照（自行拍攝）：同學討論與實作 -->
         <figure class="photo">
-          <img src="graph/group_study.jpg" alt="兩位同學手持骨骼模型一起討論，背景是人體切片標本與上肢肌肉模型" width="1600" height="1067" loading="lazy">
+          <img src="graph/group_study.jpg" alt="兩位同學手持骨骼模型一起討論，背景是人體切片標本與上肢肌肉模型" width="1600" height="1067" loading="lazy" onerror="imgFallback(this)">
           <figcaption>同學手持骨骼模型討論。攝影：Muhammad Abdula（木漢德）</figcaption>
         </figure>
         <div>
@@ -470,7 +485,7 @@ ol.comp li:hover::before{color:var(--navy)}
   <section class="block feature" id="feature">
     <div class="wrap">
       <figure class="photo">
-        <img src="graph/silent-mentor.jpg" alt="醫學生參與無語良師送靈典禮" width="1600" height="1071" loading="lazy">
+        <img src="graph/silent-mentor.jpg" alt="醫學生參與無語良師送靈典禮" width="1600" height="1071" loading="lazy" onerror="imgFallback(this)">
         <figcaption>無語良師送靈典禮。照片：慈濟大學醫學系</figcaption>
       </figure>
       <div>
@@ -506,17 +521,17 @@ ol.comp li:hover::before{color:var(--navy)}
       <p class="lede">實習醫學生在四家慈濟醫院與偏鄉分院之間輪訓，接觸不同區域的醫療型態與病人。</p>
       <div class="grid">
         <article>
-          <img src="graph/clinical-skills.jpg" alt="醫學生在臨床技能中心接受標準化病人訓練" width="1600" height="1067" loading="lazy">
+          <img src="graph/clinical-skills.jpg" alt="醫學生在臨床技能中心接受標準化病人訓練" width="1600" height="1067" loading="lazy" onerror="imgFallback(this)">
           <h3>良語良師</h3>
           <p>慈濟志工擔任標準化病人，協助學生精進問診、溝通與身體檢查，也參與國家級 OSCE 測驗。</p>
         </article>
         <article>
-          <img src="graph/clinical-network.jpg" alt="醫學生臨床技能實作訓練" width="1600" height="1067" loading="lazy">
+          <img src="graph/clinical-network.jpg" alt="醫學生臨床技能實作訓練" width="1600" height="1067" loading="lazy" onerror="imgFallback(this)">
           <h3>跨院區實習網絡</h3>
           <p>臨床實習由花蓮、台北、台中、大林慈濟醫院共同承擔，並與玉里、關山分院合作社區醫療。</p>
         </article>
         <article>
-          <img src="graph/bedside-teaching.jpg" alt="同學在師長指導下操作手持式超音波" width="1024" height="768" loading="lazy">
+          <img src="graph/bedside-teaching.jpg" alt="同學在師長指導下操作手持式超音波" width="1024" height="768" loading="lazy" onerror="imgFallback(this)">
           <h3>典範傳承的床邊教學</h3>
           <p>教學型主治醫師以小組教學帶領學生面對真實病人；從手持式超音波到身體檢查，都在師長身邊從做中學。</p>
         </article>
@@ -547,7 +562,7 @@ ol.comp li:hover::before{color:var(--navy)}
       <h2>最新消息</h2>
       <div class="grid">
         <article class="lead">
-          <img src="graph/news-lead.png" alt="恭賀本系教師升等通過公告圖" width="980" height="440" loading="lazy">
+          <img src="graph/news-lead.png" alt="恭賀本系教師升等通過公告圖" width="980" height="440" loading="lazy" onerror="imgFallback(this)">
           <p class="meta"><span class="cat">榮譽榜</span><time datetime="2026-06-30">2026 年 6 月 30 日</time></p>
           <h3><a href="https://med.tcu.edu.tw/?p=5892" target="_blank" rel="noopener">恭賀本系教師升等通過</a></h3>
           <p>本系核子醫學科等教師通過升等審查，持續深耕教學、研究與臨床服務。</p>
@@ -559,7 +574,7 @@ ol.comp li:hover::before{color:var(--navy)}
           <li><p class="meta"><span class="cat">榮譽榜</span><time datetime="2025-04-21">2025 年 4 月 21 日</time></p><h3><a href="https://med.tcu.edu.tw/?p=5298" target="_blank" rel="noopener">醫學系教師獲 112 學年度教學優良教師</a></h3></li>
         </ul>
       </div>
-      <p style="margin-top:28px"><a class="more" href="https://med.tcu.edu.tw/?page_id=262" target="_blank" rel="noopener">所有消息</a></p>
+      <p class="more-row"><a class="more" href="https://med.tcu.edu.tw/?page_id=262" target="_blank" rel="noopener">所有消息</a></p>
     </div>
   </section>
 
@@ -568,10 +583,10 @@ ol.comp li:hover::before{color:var(--navy)}
       <div class="text">
         <h2>學生作品</h2>
         <p class="lede">研究、服務、人文反思與影像作品，記錄醫學生的成長。</p>
-        <p style="margin-top:18px"><a class="more" href="studentworks.html">瀏覽所有作品</a></p>
+        <p class="more-row sm"><a class="more" href="studentworks.html">瀏覽所有作品</a></p>
       </div>
-      <a class="tile" href="studentworks.html#anatomy"><img src="graph/model_study.jpg" alt="同學在解剖模型教室低頭觀察骨骼模型，桌上放著平板與模型箱" width="1200" height="1500" loading="lazy"><span>解剖模型實作</span></a>
-      <a class="tile" href="studentworks.html"><img src="graph/work-outreach.jpg" alt="醫學院同學帶領民眾操作手持式超音波" width="1024" height="768" loading="lazy"><span>走進醫療科技展</span></a>
+      <a class="tile" href="studentworks.html#anatomy"><img src="graph/model_study.jpg" alt="同學在解剖模型教室低頭觀察骨骼模型，桌上放著平板與模型箱" width="1200" height="1500" loading="lazy" onerror="imgFallback(this)"><span>解剖模型實作</span></a>
+      <a class="tile" href="studentworks.html"><img src="graph/work-outreach.jpg" alt="醫學院同學帶領民眾操作手持式超音波" width="1024" height="768" loading="lazy" onerror="imgFallback(this)"><span>走進醫療科技展</span></a>
     </div>
   </section>
 </main>
@@ -655,6 +670,10 @@ is it okay now?（附上 GitHub Pages 設定截圖）</div>
         <li>
           <div class="p">add some professional animations to the website, also and more interaction to the words change color or even put more movements to the website</div>
           <div class="n">筆記：AI 在兩個頁面加入一套統一的動態效果，全部使用同一組緩動曲線，讓動作看起來一致、專業：捲動時文字依序往上浮現，照片由下往上展開；章節標題下方會畫出一條短線；主標題逐字出現，滑鼠移到字上會變色；首頁介紹裡的重點詞會依序畫上螢光底線。四大面向、六大核心能力、最新消息、合作醫院等項目在滑鼠移過時會變色或滑動，按鈕的顏色會從左邊滑入，「數字裡的醫學系」的數字會從 0 跳到實際數值，首頁影片在捲動時有視差效果。頁面最上方有閱讀進度條，右下角有「回到頁首」按鈕。系統設定「減少動態效果」的訪客，則會直接看到靜態的完整內容。</div>
+        </li>
+        <li>
+          <div class="p">let's finish what you said.（接續 CH06-3：完成系網工程師點陣圖查核，並修正系網頁的對比度問題）</div>
+          <div class="n">筆記：CH06-3 要求系網頁符合 RWD、無障礙（對比 4.5:1 與 alt）、圖片不變形，以及課程的 AI 照片規範。AI 用 axe-core 無障礙檢測和自己寫的「照片上文字對比」測試，在手機、平板、桌機三種寬度檢查兩個頁面，發現小標和分類標籤的淺綠色只有 3.26:1，首頁主視覺、作品卡片和學生作品頁橫幅上的小字，在照片最亮處只有 1.72～4.03:1。AI 把小字改用較深的青綠色 #467769，並加深照片上的暗色漸層遮罩（平板與手機版再加深），修正後一般文字都超過 4.5:1、大標題超過 3:1。另外依照課程規範，為每張圖片加上 onerror 破圖佔位圖，把 2 個行內樣式改成 CSS class，並移除一個多餘的 important 強制權重。</div>
         </li>
       </ol>
     </details>

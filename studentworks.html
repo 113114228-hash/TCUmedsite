@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#16202b; --navy:#0f3057; --pacific:#1d6fa3; --celadon:#5b9a88;
+  --ink:#16202b; --navy:#0f3057; --pacific:#1d6fa3; --celadon:#5b9a88; --celadon-ink:#467769;
   --mist:#eef2f5; --rule:#d5dde4; --muted:#53606d;
   --serif:"Noto Serif TC",serif; --sans:"Noto Sans TC",system-ui,sans-serif; --max:1200px;
 }
@@ -56,8 +56,8 @@ nav.main li:hover>.sub,nav.main li:focus-within>.sub{display:block}
 /* 頁首橫幅：與首頁相同的直書標題語彙 */
 .pagehead{position:relative;color:#fff;background:var(--navy);overflow:hidden}
 .pagehead>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.pcredit{position:absolute;right:20px;bottom:14px;z-index:1;font-size:.8rem;color:#d6e2ec;max-width:none}
-.pagehead::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,30,50,.8),rgba(15,30,50,.25))}
+.pcredit{position:absolute;right:20px;bottom:14px;z-index:1;font-size:.8rem;color:#d6e2ec;max-width:none;background:rgba(15,30,50,.75);padding:2px 8px;border-radius:3px}
+.pagehead::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,30,50,.5) 0%,rgba(15,30,50,0) 50%),linear-gradient(90deg,rgba(15,30,50,.85) 0%,rgba(15,30,50,.62) 55%,rgba(15,30,50,.3) 100%)}
 .pagehead .wrap{position:relative;z-index:1;display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:end;padding:56px 0 60px;min-height:380px}
 .pagehead h1{color:#fff;font-weight:900;font-size:clamp(2.8rem,5vw,4.2rem);align-self:start}
 h1.vt span{display:block;width:1em;word-break:break-all;line-height:1.12;text-align:center}
@@ -77,7 +77,7 @@ section.block{padding:80px 0}
 
 .works{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 32px}
 .work img{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:16px}
-.work .cat{font-size:.88rem;color:var(--celadon);font-weight:700;margin-bottom:4px}
+.work .cat{font-size:.88rem;color:var(--celadon-ink);font-weight:700;margin-bottom:4px}
 .work h3{font-size:1.22rem;margin-bottom:6px}
 .work p{font-size:.95rem;color:var(--muted)}
 .work .src{font-size:.88rem;margin-top:10px}
@@ -202,7 +202,18 @@ footer a{transition:color .25s var(--ease)}
   .work.featured.flip>img,.work.featured.flip>.zoom{order:0}
   footer .cols{grid-template-columns:1fr}
 }
+
+/* CH06-3 無障礙修正：照片上的文字在平板與手機版加重暗色遮罩，確保對比至少 4.5:1 */
+@media (max-width:1000px){
+  .pagehead::after{background:linear-gradient(180deg,rgba(15,30,50,.5) 0%,rgba(15,30,50,.66) 50%,rgba(15,30,50,.8) 100%)}
+}
+/* 破圖時的灰底佔位 */
+.img-fallback{background:#e5e9ed}
 </style>
+<script>
+/* 破圖容錯：圖片載入失敗時換成灰底佔位圖，alt 文字仍保留給螢幕閱讀器 */
+function imgFallback(img){img.onerror=null;img.classList.add('img-fallback');img.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100"><rect width="160" height="100" fill="#e5e9ed"/><circle cx="68" cy="38" r="8" fill="#a3aeb8"/><path d="M48 74l20-24 12 14 10-11 22 21z" fill="#a3aeb8"/></svg>')}
+</script>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
 </head>
 <body>
@@ -250,7 +261,7 @@ footer a{transition:color .25s var(--ease)}
 
 <main id="main">
   <section class="pagehead">
-    <img src="graph/lab_class.jpg" alt="同學在解剖模型教室手持骨骼模型討論，後方櫃子陳列器官模型" width="1920" height="800">
+    <img src="graph/lab_class.jpg" alt="同學在解剖模型教室手持骨骼模型討論，後方櫃子陳列器官模型" width="1920" height="800" onerror="imgFallback(this)">
     <div class="wrap">
       <h1 class="vt" aria-label="學生作品"><span>學生作品</span></h1>
       <div>
@@ -275,7 +286,7 @@ footer a{transition:color .25s var(--ease)}
       <div class="works">
         <!-- CH04-4 作品／靜物照（自行拍攝）：模型細節 -->
         <article class="work featured" id="anatomy" data-cat="learning">
-          <img src="graph/work_demo.jpg" alt="同學手持股骨模型仔細觀察，身後櫃子陳列心臟模型，右側是人體切片標本" width="1600" height="1067">
+          <img src="graph/work_demo.jpg" alt="同學手持股骨模型仔細觀察，身後櫃子陳列心臟模型，右側是人體切片標本" width="1600" height="1067" onerror="imgFallback(this)">
           <div>
             <p class="cat">課程學習｜課堂實作</p>
             <h3>解剖模型實作：用雙手認識人體</h3>
@@ -285,7 +296,7 @@ footer a{transition:color .25s var(--ease)}
         </article>
 
         <article class="work" data-cat="honor">
-          <img src="graph/work-award.jpg" alt="醫學系同學獲全國醫學生高擬真競賽冠軍" width="1024" height="683" loading="lazy">
+          <img src="graph/work-award.jpg" alt="醫學系同學獲全國醫學生高擬真競賽冠軍" width="1024" height="683" loading="lazy" onerror="imgFallback(this)">
           <p class="cat">學生榮譽</p>
           <h3>全國醫學生高擬真競賽冠軍</h3>
           <p>本系三位同學於 2023 年奪得全國醫學生高擬真競賽冠軍；110 級張凱博同學亦獲 115 年全國大專優秀青年。</p>
@@ -293,7 +304,7 @@ footer a{transition:color .25s var(--ease)}
         </article>
 
         <article class="work" data-cat="research">
-          <img src="graph/work-research.jpg" alt="中研院劉扶東院士蒞臨慈濟大學指導醫學院博士生" width="1024" height="612" loading="lazy">
+          <img src="graph/work-research.jpg" alt="中研院劉扶東院士蒞臨慈濟大學指導醫學院博士生" width="1024" height="612" loading="lazy" onerror="imgFallback(this)">
           <p class="cat">研究發表</p>
           <h3>研究啟蒙與學術傳承</h3>
           <p>本系以「醫學生論文發表獎勵」與 MD-MS 學碩士一貫學程鼓勵學生投入研究；醫學院也邀請中研院劉扶東院士蒞校指導研究生。</p>
@@ -301,7 +312,7 @@ footer a{transition:color .25s var(--ease)}
         </article>
 
         <article class="work" data-cat="learning">
-          <img src="graph/work-pbl.jpg" alt="同學在學長指導下操作 3D 解剖台" width="1024" height="768" loading="lazy">
+          <img src="graph/work-pbl.jpg" alt="同學在學長指導下操作 3D 解剖台" width="1024" height="768" loading="lazy" onerror="imgFallback(this)">
           <p class="cat">課程學習</p>
           <h3>同儕教學與小組學習</h3>
           <p>學長姐帶領學弟妹操作 3D 解剖台；搭配 PBL 問題導向小組討論，整合基礎與臨床知識。</p>
@@ -309,7 +320,7 @@ footer a{transition:color .25s var(--ease)}
         </article>
 
         <article class="work featured flip" data-cat="service">
-          <img src="graph/work-outreach.jpg" alt="醫學院同學在台灣醫療科技展帶領民眾操作手持式超音波" width="1024" height="768" loading="lazy">
+          <img src="graph/work-outreach.jpg" alt="醫學院同學在台灣醫療科技展帶領民眾操作手持式超音波" width="1024" height="768" loading="lazy" onerror="imgFallback(this)">
           <div>
             <p class="cat">醫學推廣</p>
             <h3>走進醫療科技展：帶民眾認識人體與超音波</h3>
@@ -319,7 +330,7 @@ footer a{transition:color .25s var(--ease)}
         </article>
 
         <article class="work" data-cat="learning">
-          <img src="graph/work-humanities.jpg" alt="醫學生參與無語良師入龕典禮" width="1600" height="1067" loading="lazy">
+          <img src="graph/work-humanities.jpg" alt="醫學生參與無語良師入龕典禮" width="1600" height="1067" loading="lazy" onerror="imgFallback(this)">
           <p class="cat">課程學習</p>
           <h3>無語良師人文反思</h3>
           <p>學生在大體解剖課程前拜訪大體老師家屬，課程後參與送靈、入龕與感恩追思，並撰寫反思，記錄對生命與醫者責任的體悟。</p>
@@ -327,7 +338,7 @@ footer a{transition:color .25s var(--ease)}
         </article>
 
         <article class="work" data-cat="honor">
-          <img src="graph/work-international.jpg" alt="醫學系學生海外實習交流" width="1920" height="1080" loading="lazy">
+          <img src="graph/work-international.jpg" alt="醫學系學生海外實習交流" width="1920" height="1080" loading="lazy" onerror="imgFallback(this)">
           <p class="cat">國際交流</p>
           <h3>海外實習與國際交流</h3>
           <p>本系補助學生赴海外姊妹校醫學院與醫院進行約一個月的選修實習，拓展國際視野並分享慈濟醫學教育經驗。</p>
@@ -335,7 +346,7 @@ footer a{transition:color .25s var(--ease)}
         </article>
 
         <article class="work" data-cat="service">
-          <img src="graph/work-service.jpg" alt="見晴醫療服務隊" width="274" height="182" loading="lazy">
+          <img src="graph/work-service.jpg" alt="見晴醫療服務隊" width="274" height="182" loading="lazy" onerror="imgFallback(this)">
           <p class="cat">醫療服務</p>
           <h3>見晴醫療服務隊</h3>
           <p>由醫學系與物理治療學系學生組成，長期陪伴花蓮萬榮鄉見晴國小的學童，每學期出隊並舉辦寒假營隊。</p>
@@ -353,14 +364,14 @@ footer a{transition:color .25s var(--ease)}
         <!-- 日後自行拍攝的影片：將 mp4 檔放入 graph 資料夾，再用 video 標籤加入本區 -->
         <figure>
           <a class="vlink" href="https://www.youtube.com/playlist?list=PLih2uigalDxMF7uCEQktEKU0Zahj6dhRw" target="_blank" rel="noopener" aria-label="在 YouTube 觀看《破除慈大迷思》">
-            <img src="graph/work-video1.jpg" alt="《破除慈大迷思》系列影片封面" width="254" height="144" loading="lazy">
+            <img src="graph/work-video1.jpg" alt="《破除慈大迷思》系列影片封面" width="254" height="144" loading="lazy" onerror="imgFallback(this)">
             <span class="play" aria-hidden="true"></span>
           </a>
           <figcaption><b>破除慈大迷思</b><span>醫學系系學會製作的系列短片，帶你認識慈濟醫學系真實的學習生活。</span></figcaption>
         </figure>
         <figure>
           <a class="vlink" href="https://www.youtube.com/playlist?list=PLih2uigalDxOpgSU8YdWpv9x6IAjGACYU" target="_blank" rel="noopener" aria-label="在 YouTube 觀看《白袍的試煉》">
-            <img src="graph/work-video2.jpg" alt="《白袍的試煉》系列影片封面" width="287" height="225" loading="lazy">
+            <img src="graph/work-video2.jpg" alt="《白袍的試煉》系列影片封面" width="287" height="225" loading="lazy" onerror="imgFallback(this)">
             <span class="play" aria-hidden="true"></span>
           </a>
           <figcaption><b>白袍的試煉</b><span>《年輕人讚起來》特別企劃，記錄醫學生從課堂到臨床、一步步成為醫師的歷程。</span></figcaption>
